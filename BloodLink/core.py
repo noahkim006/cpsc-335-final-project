@@ -47,9 +47,9 @@ def build_index(records, key):
     """
     index = {}
     duplicates = []
-    for r in records:
-        data = r[key]
-        if data in index:
+    for r in records:                   # loop through records
+        data = r[key]                   # extract data record
+        if data in index:               # check if data is already in the return value index and if already in duplicates
             if data not in duplicates:
                 duplicates.append(data)
         else:
