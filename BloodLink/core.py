@@ -71,6 +71,34 @@ def merge_sort(items, key=lambda x: x):
               (when the keys are equal, take from the LEFT half -> stable)
     Target: O(n log n).
     """
+    if len(items) <= 1:        # handle base case of 0 and 1 items
+        return items.copy()                 # return NEW list
+
+    mid = len(items) // 2                   # find mid point of items 
+    left = items[:mid]                      # get left half of items
+    right = items[mid:]                     # get right half of items 
+
+    left = merge_sort(left, key=key)        # recursively break down each side of items into smaller pieces
+    right = merge_sort(right, key=key)      # until base case where they are sorted and built back up into 2 sorted lists for each half
+
+    result = []
+    i = 0
+    j = 0
+
+    while i < len(left) and j < len(right): # go through each half and add to 
+        if key(left[i]) <= key(right[j]):   
+            result.append(left[i])      
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+
+
+    result.extend(left[i:])                 # add any left over elements
+    result.extend(right[j:])
+
+    return result
+    
     raise NotImplementedError("Part 2: merge_sort")
 
 
