@@ -110,15 +110,15 @@ def lower_bound(sorted_items, target, key=lambda x: x):
     Example: [1, 3, 3, 5, 9] with target 3 -> 1,  target 4 -> 3,  target 10 -> 5
     Target: O(log n).  Keep two pointers lo, hi and halve the range each step.
     """
-    low = 0
+    low = 0                                 # get lower and upper indicies of sorted items
     high = len(sorted_items)    
 
     while low < high:
-        mid = (low + high) // 2
-        if key(sorted_items[mid]) < target:
+        mid = (low + high) // 2             # find midpoint 
+        if key(sorted_items[mid]) < target: # if the target value is greater than middle value, discard lower half of list 
             low + mid + 1
         else:
-            high = mid
+            high = mid                      # else if target is smaller than middle, discard upper half
 
     return low
 
