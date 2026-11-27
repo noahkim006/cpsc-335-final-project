@@ -99,7 +99,6 @@ def merge_sort(items, key=lambda x: x):
 
     return result
     
-    raise NotImplementedError("Part 2: merge_sort")
 
 
 def lower_bound(sorted_items, target, key=lambda x: x):
@@ -111,8 +110,17 @@ def lower_bound(sorted_items, target, key=lambda x: x):
     Example: [1, 3, 3, 5, 9] with target 3 -> 1,  target 4 -> 3,  target 10 -> 5
     Target: O(log n).  Keep two pointers lo, hi and halve the range each step.
     """
-    raise NotImplementedError("Part 2: lower_bound")
+    low = 0
+    high = len(sorted_items)    
 
+    while low < high:
+        mid = (low + high) // 2
+        if key(sorted_items[mid]) < target:
+            low + mid + 1
+        else:
+            high = mid
+
+    return low
 
 # =====================================================================
 # PART 3 - Priority queue (binary min-heap)                    (Week 11)
