@@ -71,7 +71,34 @@ def merge_sort(items, key=lambda x: x):
               (when the keys are equal, take from the LEFT half -> stable)
     Target: O(n log n).
     """
-    raise NotImplementedError("Part 2: merge_sort")
+    if len(items) <= 1:        # handle base case of 0 and 1 items
+        return items.copy()                 # return NEW list
+
+    mid = len(items) // 2                   # find mid point of items 
+    left = items[:mid]                      # get left half of items
+    right = items[mid:]                     # get right half of items 
+
+    left = merge_sort(left, key=key)        # recursively break down each side of items into smaller pieces
+    right = merge_sort(right, key=key)      # until base case where they are sorted and built back up into 2 sorted lists for each half
+
+    result = []
+    i = 0
+    j = 0
+
+    while i < len(left) and j < len(right): # go through each half and add to 
+        if key(left[i]) <= key(right[j]):   
+            result.append(left[i])      
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+
+
+    result.extend(left[i:])                 # add any left over elements
+    result.extend(right[j:])
+
+    return result
+    
 
 
 def lower_bound(sorted_items, target, key=lambda x: x):
@@ -83,8 +110,17 @@ def lower_bound(sorted_items, target, key=lambda x: x):
     Example: [1, 3, 3, 5, 9] with target 3 -> 1,  target 4 -> 3,  target 10 -> 5
     Target: O(log n).  Keep two pointers lo, hi and halve the range each step.
     """
-    raise NotImplementedError("Part 2: lower_bound")
+    low = 0                                 # get lower and upper indicies of sorted items
+    high = len(sorted_items)    
 
+    while low < high:
+        mid = (low + high) // 2             # find midpoint 
+        if key(sorted_items[mid]) < target: # if the target value is greater than middle value, discard lower half of list 
+            low + mid + 1
+        else:
+            high = mid                      # else if target is smaller than middle, discard upper half
+
+    return low
 
 # =====================================================================
 # PART 3 - Priority queue (binary min-heap)                    (Week 11)
