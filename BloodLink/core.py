@@ -320,7 +320,43 @@ def kmp_search(text, pattern):
     2) scan the text once, never moving backwards in the text
     Target: O(n + m).  Do not use str.find, str.index, `in` on strings, or re.
     """
-    raise NotImplementedError("Part 7: kmp_search")
+    pattern_length = len(pattern)
+    if pattern_length == 0 or pattern_length > len(text):
+        return []
+
+    lps = build_lps(pattern)
+    j = 0
+    matches = []
+
+    for i, ch in enumerate(text):
+        while j > 0 and ch != pattern[j]:
+            j = lps[j - 1]
+        if ch == pattern[j]:
+            j += 1
+        if j == pattern_length:
+            matches.append(i - pattern_length + 1)
+            j = lps[j - 1]
+
+    return matches
+
+
+def build_lps(pattern):
+    lps = [0] * len(pattern)
+    k = 0                                           # length of current matching prefix
+
+    for i in range(1, len(pattern)):                # loop through the pattern
+        while k > 0 and pattern[i] != pattern[k]:   # handle character mismatches
+            k = lps[k - 1]                          # use previous lps value to find shorter prefix that could match
+
+        if pattern[i] == pattern[k]:                # if matching then increase current matching prefix length
+            k += 1
+
+        lps[i]= k                                   # update lps table at cell of current character
+
+    return lps
+
+
+        
 
 
 # =====================================================================
