@@ -144,19 +144,79 @@ class MinHeap:
 
     def push(self, priority, item):
         """Add an item. Append at the end, then 'bubble up'. O(log n)."""
-        raise NotImplementedError("Part 3: MinHeap.push")
+        new_entry = (priority, self._count, item)   # create new_entry from given parameters
+                                                    # and push to end of heap
+        self._count += 1
+        self._a.append(new_entry)
+
+        index = len(self._a) - 1                    # index of new_entry
+        while index > 0:
+            parent_node_index = (index - 1) // 2
+            priority_index, counter_index, item_index = self._a[index]
+            priority_parent, counter_parent, item_parent = self._a[parent_node_index]
+
+            # compare pushed node and parent node - if parent node is greater than current
+            # swap the current and parent to keep structure of min heap
+            if (priority_index, counter_index) < (priority_parent, counter_parent):
+                self._a[index], self._a[parent_node_index] = self._a[parent_node_index], self._a[index]
+                index = parent_node_index
+            else:
+                break
 
     def peek(self):
         """Return (priority, item) with the smallest priority without removing it.
         Raise IndexError if the heap is empty. O(1)."""
-        raise NotImplementedError("Part 3: MinHeap.peek")
+        if len(self._a) == 0:
+            raise IndexError
+        
+        priority, counter, item = self._a[0]
+        return priority, item
 
     def pop(self):
         """Remove and return (priority, item) with the smallest priority.
         Move the last entry to the top, then 'bubble down'.
         Raise IndexError if the heap is empty. O(log n)."""
-        raise NotImplementedError("Part 3: MinHeap.pop")
+        if len(self._a) == 0:
+            raise IndexError
 
+        priority, counter, item = self._a[0]
+
+        last_node = self._a.pop()
+
+        if len(self._a) > 0:    # check if popping removed the last element in the heap
+            self._a[0] = last_node
+
+            index = 0
+            while True:
+                left_index = index * 2 + 1       # get left and right node index of current 
+                right_index = index * 2  + 2     
+                current = index
+
+                # Comapare current index with its left and right child nodes
+                # if current is greater than left than switch with left
+                # if current is greter than right then switch with right
+                # repeat this process until min heap structure is preserved 
+                priority_current, counter_current, item_current = self._a[current]
+                
+                if left_index < len(self._a):
+                    priority_left, counter_left, item_left = self._a[left_index]
+                    if (priority_left, counter_left) < (priority_current, counter_current):
+                        current = left_index
+
+                if right_index < len(self._a):
+                    priority_right, counter_right, item_right = self._a[right_index]
+                    if (priority_right, counter_right) < (priority_current, counter_current):
+                        current = right_index
+                 
+                # if current is the smallest node then minheap structure is preserved and can break otu of loop
+                if current == index:
+                    break
+
+                # swap parent node iwth smallest child so it can keep bubbling down to keep minheap structure 
+                self._a[index], self._a[current] = self._a[current], self._a[index]
+                index = current
+
+            return priority, item
 
 # =====================================================================
 # PART 4 - Greedy                                               (Week 5)
