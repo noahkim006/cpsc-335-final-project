@@ -4,10 +4,10 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 
 ## 1. Team and project
 - Project option: GridRestore / ShipSmart / BloodLink
-- Student A (Parts 1, 2, 3, 7):
+- Student A (Parts 1, 2, 3, 7): Noah Kim
 - Student B (Parts 4, 5, 6):
 - Why we chose this project (2-3 sentences):
-
+We chose this project because we believed that this project most closely resembles a real life situation that could be solved with the application of proper data strucures. 
 ## 2. Links
 - Live app (Streamlit Community Cloud): https://
 - GitHub repository: https://
