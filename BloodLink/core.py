@@ -116,7 +116,7 @@ def lower_bound(sorted_items, target, key=lambda x: x):
     while low < high:
         mid = (low + high) // 2             # find midpoint 
         if key(sorted_items[mid]) < target: # if the target value is greater than middle value, discard lower half of list 
-            low + mid + 1
+            low = mid + 1
         else:
             high = mid                      # else if target is smaller than middle, discard upper half
 
