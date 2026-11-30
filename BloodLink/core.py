@@ -322,7 +322,26 @@ def bfs_reachable(graph, start, blocked_edge=None):
     Return a dict  node -> number of hops from start  for every reachable node
     (start itself has 0). Use collections.deque as the queue. Target: O(V + E).
     """
-    raise NotImplementedError("Part 6: bfs_reachable")
+    distances_from_start = {start:0}
+    queue = deque([start])
+    
+    while queue:
+        current = queue.popleft()
+
+        # bfs checks all neighbors first before moving to next depth of nodes
+        for neighbor in graph[current]:
+
+            # skip the blocked edge if there is one 
+            if blocked_edge is not None:
+                if (current, neighbor) == blocked_edge or (neighbor, current) == blocked_edge:
+                    continue
+
+            # calculate the distance from start node and append neighbor nods to find their distance from start
+            if neighbor not in distances_from_start:
+                distances_from_start[neighbor] = distances_from_start[current] + 1
+                queue.append(neighbor)
+
+    return distances_from_start
 
 
 def dijkstra(graph, start):
