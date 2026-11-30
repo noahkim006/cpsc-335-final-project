@@ -236,8 +236,20 @@ def greedy_select(items, capacity):
     """
     sorted_items = merge_sort(items, key=lambda x: -(x["value"] / x["weight"]))
 
+    chosen_ids = []
+    total_value = 0
+    total_weight = 0
+    remaining_cap = capacity
 
-    raise NotImplementedError("Part 4: greedy_select")
+    for i in sorted_items:
+        if i["weight"] <= remaining_cap:
+            chosen_ids.append(i["id"])
+            total_value += i["value"]
+            total_weight += i["weight"]
+            remaining_cap -= i["weight"]
+
+    return chosen_ids, total_value, total_weight
+
 
 
 # =====================================================================
