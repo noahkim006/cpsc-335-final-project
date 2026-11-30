@@ -202,11 +202,13 @@ class MinHeap:
                     priority_left, counter_left, item_left = self._a[left_index]
                     if (priority_left, counter_left) < (priority_current, counter_current):
                         current = left_index
+                        priority_current, counter_current = priority_left, counter_left
 
                 if right_index < len(self._a):
                     priority_right, counter_right, item_right = self._a[right_index]
                     if (priority_right, counter_right) < (priority_current, counter_current):
                         current = right_index
+                        priority_current, counter_current = priority_right, counter_right
                  
                 # if current is the smallest node then minheap structure is preserved and can break otu of loop
                 if current == index:
@@ -216,7 +218,7 @@ class MinHeap:
                 self._a[index], self._a[current] = self._a[current], self._a[index]
                 index = current
 
-            return priority, item
+        return priority, item
 
 # =====================================================================
 # PART 4 - Greedy                                               (Week 5)
@@ -329,7 +331,7 @@ def bfs_reachable(graph, start, blocked_edge=None):
         current = queue.popleft()
 
         # bfs checks all neighbors first before moving to next depth of nodes
-        for neighbor in graph[current]:
+        for neighbor, weight in graph[current]:
 
             # skip the blocked edge if there is one 
             if blocked_edge is not None:
@@ -352,7 +354,34 @@ def dijkstra(graph, start):
       prev[node] : the node just before it on that path (prev[start] = None)
     Only reachable nodes appear in dist and prev. Target: O((V + E) log V).
     """
-    raise NotImplementedError("Part 6: dijkstra")
+    dist = {start: 0}                   # shortest known distances to each node in the graph
+    prev = {start: None}                # stores previous node in shortest path
+    heap = MinHeap()                    # what node to process next
+    heap.push(0, start)
+
+
+    while heap:                         # while there are still nodes to process
+        current_distance, current_node = heap.pop()
+
+        # if we already have a shorter path found compared to the current path we are looking at then we can skip
+        # since there is a more optimal route already found
+        if current_distance > dist[current_node]:
+            continue
+
+        # look at neighbor nodes of the current node and update the distance from starting node to each neighbor
+        for neighbor, weight in graph[current_node]:
+            new_distance = current_distance + weight
+
+            # if we have not found neighbor node yet OR we  have found more optimal route
+            # add / update the shortest known distance and add the updated node so we can explore its neighbors as well
+            if neighbor not in dist or new_distance < dist[neighbor]:
+                dist[neighbor] = new_distance
+                prev[neighbor] = current_node
+
+                heap.push(new_distance, neighbor)
+
+    return dist, prev
+
 
 
 def path_to(prev, target):
@@ -377,8 +406,53 @@ def mst_kruskal(nodes, edges):
     in different components. Return (tree_edges, total_cost), tree_edges as
     (u, v, cost) in the order added. Target: O(E log E).
     """
-    raise NotImplementedError("Part 6: mst_kruskal")
 
+    """
+    RECALL: MST connect every node in graph while
+             1) using smallest total edge weight
+             2) never create cycle
+             3) always v - 1 edges in graph where v is number of vertices 
+    """
+
+    # sort by edge value (ascending order)
+    sorted_edges = merge_sort(edges, key= lambda e: e[2])
+
+    parent_node = {node: node for node in nodes}
+
+    # define union find functions to keep track of what nodes are already connected
+    # this prevents kruskals from accidently creating a cycle (which makes the result not a MST)
+    def find(node):
+        if parent_node[node] != node:
+            parent_node[node] = find(parent_node[node])
+        
+        return parent_node[node]
+
+    # if two roots are NOT the same then they would belong to 2 different components in the graph
+    # combingin 2 separate components is fine since it wont create a cycle
+    def union(u, v):
+        root_u = find(u)
+        root_v = find(v)
+
+        if root_u != root_v:
+            parent_node[root_v] = root_u
+            return True
+        
+        return False
+
+    valid_edges = []
+    total_cost = 0
+
+    # loop through sorted edges and look for smallest edges that dont connect into a cycle
+    for u, v, cost in sorted_edges:
+
+        if union(u, v):
+            valid_edges.append((u, v, cost))
+            total_cost += cost
+
+        if len(valid_edges) == len(nodes) - 1:
+            break
+    
+    return valid_edges, total_cost
 
 # =====================================================================
 # PART 7 - String matching                                     (Week 12)
