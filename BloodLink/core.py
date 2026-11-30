@@ -267,7 +267,46 @@ def dp_select(items, capacity):
     Return (chosen_ids, total_value, total_weight). chosen_ids in the same order
     as the items list. Target: O(n * capacity) time.
     """
-    raise NotImplementedError("Part 5: dp_select")
+    n = len(items)
+
+    # initialize dp table with 0s
+    dp_table = [[0] * (capacity + 1) for _ in range(n + 1)]
+
+    # fill dp table with optimal solutions to all possible subproblems
+    for i in range(1, n + 1):
+        current_item = items[i - 1]
+        current_weight = current_item["weight"]
+        current_value = current_item["value"]
+
+        for c in range(capacity + 1):
+            dp_table[i][c] = dp_table[i - 1][c]
+
+            if current_weight <= c:
+                dp_table[i][c] = max(dp_table[i][c], current_value + dp_table[i - 1][c - current_weight])
+
+
+    chosen_ids = []
+    total_weight = 0
+    c=  capacity
+
+    # backtrack through the constructed dp table to find the best combination of items
+    # to fill capacity optimally
+    for i in range(n, 0, -1):
+        if dp_table[i][c]  != dp_table[i - 1][c]:
+            current_item = items[i - 1]
+
+            chosen_ids.append(current_item["id"])
+            total_weight += current_item["weight"]
+            c -= current_item["weight"]
+
+    chosen_ids.reverse()
+
+    # constructing the dp table already tells us the maximum value possible with the 
+    # bottom right cell of the table 
+    total_value = dp_table[n][capacity]
+
+    return chosen_ids, total_value, total_weight
+
 
 
 # =====================================================================
