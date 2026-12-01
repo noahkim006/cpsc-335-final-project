@@ -1,1 +1,91 @@
-# cpsc-335-final-project
+# CPSC 335 Final Project — BloodLink
+
+## Project Overview
+
+Bloodlink is a project that explores the different algorithms we explored in our class lectures and assignments. These different algothms were applied to a real life scenario through this BloodLink project, a website that explores algorithm efficiency in terms of a hospitals blood unit management system. 
+
+---
+
+## Project Demo
+
+**Project Link:** [Insert Link Here]
+
+---
+
+## Algorithm Implementations
+
+### 1. Hash Table — `build_index()`
+
+![Hash Table Demo](images/cpsc_final_project_part_1.png)
+Uses hash table to record blood information. Due to the use of a hash table, we have access to duplicate checking and specific blood unit look ups with an expected computation time of O(n)
+
+
+---
+
+### 2. Divide and Conquer — `merge_sort()` & `lower_bound()`
+
+![Divide and Conquer Demo](images/cpsc_final_project_part_2.png)
+Merge sort efficiently sorts a given list of items by breaking the original list into smaller halves until we have 2 sorted halves, then merging them back together to have a sorted list. The lower bound function is implemented through binary search, an algorithm that finds a certain target by continuously splitting a sorted list in half until they reach their desired target. Merge sort has an estimated computation time of O(n log n). Lower bound using binary search has an estimated computation time of O(log n)
+
+---
+
+### 3. Priority Queue — `MinHeap`
+![MinHeap](images/cpsc_final_project_part_3.png)
+Minheap data structure used to prioritize blood units that are to expire the soonest. Minheap is preferred in this case since we can always access the most prioritized blood unit with the soonest expiry time using the peek or pop functions, peek having an expected computation time of O(n) and pop having a time of O(log n). Minheap preserved priority order with the soonest expiry always at top.
+
+---
+
+### 4 & 5. Greedy Algorithm / Dynamic Programming — `greedy_select()` - `dp_select()`
+![Greedy Algorithms](images/cpsc_final_project_part_4_5.png)
+
+Greedy algorithm implemented to choose the best value per unit of weight first without having the ability to backtrack on choices. Implemented using our previously defined merge sort, it orders the blood units in descending order accorgind to the ratio of value and weight, and uses the most optimal blood unit at each local step to fill its capacity. Greedy algorithm has an expected computation time of O(n log n). Dynamic programming is a technique that breaks the given problem into subproblems and builds the optimal solution using the optimal solutions to the subproblems. This leads to the globally optimal solution, but with an expected computation time of O(number of items * capacity)
+
+---
+
+
+### 6. Graph Algorithms
+
+![Graph Algorithms](images/cpsc_final_project_part_6.png)
+
+#### Breadth-First Search (BFS) — `bfs_reachable()`
+Starting from a given node, BFS explores the graph by repeatedly looking at nodes level by level before moving onto the next depth of nodes. The `bfs_reachable()` function has an expected computation time of O(V + E), where V is the number of vertices (nodes) and E is the number of edges (connections between nodes).
+
+#### Dijkstra's Algorithm — `dijkstra()`
+Djiktra's Algorithm finds the shortest paths from a starting node to all reachable nodes using a min-heap priority queue. Djikstra's Algorithm has an expected computation time of O((V + E) log V), where V is number of vertices and E is number of edges.
+
+
+#### Kruskal's Algorithm — `mst_kruskal()`
+Kruskal's Algorithm builds a minimum spanning tree by selecting the lowest-cost edges while avoiding cycles using Union-Find. Using our merge sort implementation from before, the estimated computation time for Kruskal's Algorithm to build a min. spanning tree of all the blood samples provided would be O(E log E)
+
+---
+
+### 7. String Matching — `kmp_search()`
+Implements the Knuth-Morris-Pratt algorithm to search for occurrences of a pattern within a string. Uses an LPS (Longest Proper Prefix that is also a Suffix) table to avoid repeat or unneccessary comparisons that would increase computation time. Using an LPS table, the expected computation time of the KMP algorithm is O(n + m) where n is the number of characters in the text and m is the pattern length. 
+
+---
+
+### 8. Traveling Salesman Problem (TSP)
+
+#### Brute Force — `tour_brute_force()`
+Checks every possible ordering of stops and returns the tour with the minimum total cost.
+
+- **Purpose:** Find the exact optimal route.
+- **Guarantee:** Optimal solution.
+- **Time Complexity:** O(n × n!)
+
+#### Heuristic — `tour_heuristic()`
+Uses nearest neighbor to construct an initial route, then applies 2-opt to improve the route by reversing segments when doing so reduces travel cost.
+
+- **Purpose:** Find a good route efficiently.
+- **Trade-off:** Faster than brute force, but does not guarantee the optimal solution.
+---
+
+## Testing
+
+The algorithm implementations can be tested using:
+
+```bash
+python check_project.py
+```
+
+This script checks the correctness of the implemented algorithms.
