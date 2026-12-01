@@ -8,7 +8,7 @@ Bloodlink is a project that explores the different algorithms we explored in our
 
 ## Project Demo
 
-**Project Link:** [Insert Link Here]
+**Project Link:** [https://github.com/noahkim006/cpsc-335-final-project]
 
 ---
 
@@ -17,7 +17,7 @@ Bloodlink is a project that explores the different algorithms we explored in our
 ### 1. Hash Table — `build_index()`
 
 ![Hash Table Demo](images/cpsc_final_project_part_1.png)
-Uses hash table to record blood information. Due to the use of a hash table, we have access to duplicate checking and specific blood unit look ups with an expected computation time of O(1)
+Uses hash table to record blood information. Due to the use of a hash table, we have access to duplicate checking and specific blood unit look ups with an expected computation time of O(1). The `build_index()` function itself has a computation time of O(n) since we need to loop over every record in the given dataset and add each to the resulting dictionary.
 
 
 ---

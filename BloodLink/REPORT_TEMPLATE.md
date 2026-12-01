@@ -20,8 +20,8 @@ Paste a screenshot of `python check_project.py` (the summary lines).
 ## 4. Big-O table
 | Part | Function | Time complexity | One sentence: why |
 |---|---|---|---|
-| 1 | build_index | O(1) | Hash tables allow for item lookup by id, which removes the need to search through every item until we find our target| 
-| 2 | merge_sort | O(log n) | The splitting of the original array into 2 separate halves creates log(n) levels of subarrays, and it takes O(n) steps to merge them all back together, leading to an O(n log n) |
+| 1 | build_index | O(n) | Hash tables allow for item lookup by id, which removes the need to search through every item until we find our target. The `build_index()` function itself has a complexity of O(n) because we needed to loop through the list of records to create the dictionary. | 
+| 2 | merge_sort | O(n log n) | The splitting of the original array into 2 separate halves creates log(n) levels of subarrays, and it takes O(n) steps to merge them all back together, leading to an O(n log n) |
 | 2 | lower_bound | O(log n)| `lower_bound()` is implemented using binary search, an algorithm that repeatedly discards half of the sorted list until its target is found. Repeatedly splitting the sorted array into halves cuts the search space into halves at each iteration, which leads to O(log n) |
 | 3 | MinHeap.push / pop | O(log n) | Due to the implementation nature of a min heap being a binary tree, we know that the height of the tree will be log(n). When pushing an element, it is placed at the bottom of the heap and might need to travel upwards to complete the minheap structure. The maximum can travel at most the height of the tree, leading to O(log n). When popping an element, we remove the root node and move the last element in the heap to the root node. Then, to complete the minheap structure, we need to swap the new root node with its smallest child repeatedly until the minheap structure is remade |
 | 4 | greedy_select | O(n log n) | Sorting our list of items using merge sort takes O(n log n) complexity and looping through the sorted items to find the most valid item at each step takes O(n). O(n log n) dominates O(n). |
