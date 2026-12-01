@@ -66,16 +66,19 @@ Implements the Knuth-Morris-Pratt algorithm to search for occurrences of a patte
 
 ### 8. Traveling Salesman Problem (TSP)
 
-#### Brute Force — `tour_brute_force()`
-Checks every possible ordering of stops and returns the tour with the minimum total cost.
+![Traveling Salesman Problem Demo](images/cpsc_final_project_part_8.png)
 
-- **Purpose:** Find the exact optimal route.
-- **Guarantee:** Optimal solution.
-- **Time Complexity:** O(n × n!)
+#### Brute Force — `tour_brute_force()`
+
+Brute force algorithm implemented to find the shortest possible route for delivering blood units to each selected hospital before returning to the Regional Blood Center. The algorithm checks every possible ordering of the selected hospitals and keeps track of the route with the lowest total travel cost. This guarantees the globally optimal solution, but with an expected computation time of O(n × n!) where n is the number of hospital stops.
 
 #### Heuristic — `tour_heuristic()`
-Uses nearest neighbor to construct an initial route, then applies 2-opt to improve the route by reversing segments when doing so reduces travel cost.
 
+The heuristic algorithm uses nearest neighbor to build an initial route by repeatedly selecting the closest unvisited hospital. After the initial route is built, 2-opt optimization is used to reverse different segments of the route until no further improvements can be made to the total travel cost. Nearest neighbor has an estimated computation time of O(n²), while each pass of 2-opt has a computation time of O(n³) in our implementation. Unlike brute force, the heuristic does not guarantee the globally optimal solution.
+
+Using 7 selected hospitals, the brute force algorithm checks all 5,040 possible orderings and finds an optimal travel time of 98 minutes. The heuristic algorithm also finds a travel time of 98 minutes without having to check every possible ordering, resulting in a 0% difference between the two algorithms.
+
+---
 - **Purpose:** Find a good route efficiently.
 - **Trade-off:** Faster than brute force, but does not guarantee the optimal solution.
 ---
