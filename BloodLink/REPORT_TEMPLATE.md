@@ -30,8 +30,8 @@ Paste a screenshot of `python check_project.py` (the summary lines).
 | 6 | dijkstra | O((V + E) log V) | This implementation of Djikstras uses our Minheap, which has O(log V) functions like push and pop. O(V + E) comes from the fact that we check every node and vertice once. |
 | 6 | mst_kruskal | O(E log E) | We initially sort the edges by cost using our merge sort, which takes O(E log E). We then loop over the sorted list, which takes O(E). O(E log E) dominates O(E). |
 | 7 | kmp_search | O(n + m) | Building the lps table takes O(m) complexity looping through the pattern text. The searching portion of this implementation takes O(n) complexity for looping through the text left to right. Combining the two creates O(n + m)|
-| 8 | tour_brute_force | | |
-| 8 | tour_heuristic | | |
+| 8 | tour_brute_force | O(n × n!) | The brute force algorithm checks all n! possible orderings of the selected hospitals and takes O(n) time to calculate the total travel cost of each ordering. |
+| 8 | tour_heuristic | O(n² + p × n³) | Nearest neighbor takes O(n²) to build the initial route, while each pass of 2-opt takes O(n³) to check segment reversals and calculate their travel costs, where p is the number of passes. |
 
 ## 5. Doubling test (Speed report tab)
 Run the doubling test for TWO functions. For each, paste the table (or a screenshot) and answer:
@@ -48,9 +48,19 @@ Using your app, describe one setting where greedy loses to DP. Give the numbers 
 Assuming we have a capacity of 10 and we have a list of items defined as the following [(A, 6, 13, 2.17), (B, 5, 10, 2), (C, 5, 10 ,2)] with each value representing item, weight, value, and value/weight ratio respectively. In our greedy implementation, it would prioritize the item with the highest value / weight ratio and use item A to fill out capacity first. Then only 4 capacity remains, which makes it impossible to fit any more than the 1 item. Using our dynamic programming approach, we would break the problem up into smaller subproblems and explore every possible combination of items to most optimally fill our capacity, which in this case would be to use items B and C to use all of our available capacity.
 
 ## 7. The NP-hard part
+## 7. The NP-hard part
+
 - Up to how many stops does brute force finish in under 5 seconds on your laptop?
+
+Using simulated travel distances, the brute force algorithm was able to compute a route with 10 stops in 2.9306 seconds. Increasing the number of stops to 11 resulted in a computation time of 34.2562 seconds, demonstrating how quickly the computation time increases as more stops are added.
+
 - In one example, how far was the heuristic from the exact answer?
+
+Using 7 selected hospitals in our BloodLink project, both the brute force and heuristic algorithms found a total travel time of 98 minutes. The difference between the two results was 0 minutes, meaning the heuristic was able to find the optimal solution in this scenario.
+
 - In 2-3 sentences: why can't we use brute force for 50 stops?
+
+Due to the factorial time complexity of brute force, increasing the number of stops to 50 would result in approximately 3.04 × 10⁶⁴ possible orderings. Checking every possible ordering would require an unreasonable amount of computation time, making the heuristic algorithm a more practical approach for larger inputs.
 
 ## 8. Limitations
 - Two limitations of your app or of the simulated data.
@@ -60,3 +70,5 @@ One limitation from the simulated data is the fact that the edge travel times do
 Each student writes 2-3 sentences on what they built and tested.
 
 Noah Kim: I implemented and tested the functions required for Student A as well as writing the report. I performed doubling tests on the `merge_sort()` and `dp_select()` functions to find their doubling ratios and compared them to their expected Big-O complexities.
+
+Haroon Waqar: I implemented and tested the brute force and heuristic functions as well as contributing to the report. I performed computation time tests on the `tour_brute_force()` function and compared the results of both algorithms to evaluate their efficiency and accuracy.
