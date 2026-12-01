@@ -523,7 +523,23 @@ def tour_brute_force(start, stops, dist):
     (do not repeat start at the end). If stops is empty return ([start], 0).
     Target: O(n!) - only for about 9 stops or fewer.
     """
-    raise NotImplementedError("Part 8: tour_brute_force")
+    if len(stops) == 0:
+        return [start], 0 
+
+    best_order = []
+    best_cost = float("inf")
+
+    # Try every possible ordering of the stops
+    for perm in permutations(stops):
+        order = [start] + list(perm)
+        cost = tour_cost(order, dist)
+
+        # Update the best route if a cheaper one is found
+        if cost < best_cost:
+            best_order = order
+            best_cost = cost
+
+    return best_order, best_cost
 
 
 def tour_heuristic(start, stops, dist):
@@ -535,7 +551,46 @@ def tour_heuristic(start, stops, dist):
        reversal helps
     Return (order, cost) in the same format as tour_brute_force.
     """
-    raise NotImplementedError("Part 8: tour_heuristic")
+    if len(stops) == 0:
+        return [start], 0
+    
+    order = [start]
+    unvisited = list(stops)
+    current = start
+
+    # Nearest neighbor: choose the closest unvisited stop
+    while unvisited:
+        nearest = min(unvisited, key=lambda node: dist[current][node])
+
+        order.append(nearest)
+        unvisited.remove(nearest)
+        current = nearest
+
+    best_cost = tour_cost(order, dist)
+
+    # 2-opt: resverse segments to improve route
+    improved = True
+
+    while improved:
+        improved = False
+
+        for i in range(1, len(order)):
+            for j in range(i + 1, len(order)):
+                new_order = (
+                    order[:i] +
+                    order[i:j + 1][::-1] +
+                    order[j + 1:] 
+                )
+
+                new_cost = tour_cost(new_order, dist)
+
+                # Keep the reversal if it reduces the cost
+                if new_cost < best_cost:
+                    order = new_order
+                    best_cost = new_cost
+                    improved = True
+
+    return order, best_cost
 
 
 # =====================================================================
