@@ -5,7 +5,7 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 ## 1. Team and project
 - Project option: BloodLink
 - Student A (Parts 1, 2, 3, 7): Noah Kim
-- Student B (Parts 4, 5, 6):
+- Student B (Parts 4, 5, 6): Haroon Waqar
 - Why we chose this project (2-3 sentences):
 We chose this project because we believed that this project most closely resembles a real life situation that could be solved with the application of proper data strucures. 
 ## 2. Links
@@ -47,7 +47,6 @@ Using your app, describe one setting where greedy loses to DP. Give the numbers 
 
 Assuming we have a capacity of 10 and we have a list of items defined as the following [(A, 6, 13, 2.17), (B, 5, 10, 2), (C, 5, 10 ,2)] with each value representing item, weight, value, and value/weight ratio respectively. In our greedy implementation, it would prioritize the item with the highest value / weight ratio and use item A to fill out capacity first. Then only 4 capacity remains, which makes it impossible to fit any more than the 1 item. Using our dynamic programming approach, we would break the problem up into smaller subproblems and explore every possible combination of items to most optimally fill our capacity, which in this case would be to use items B and C to use all of our available capacity.
 
-## 7. The NP-hard part
 ## 7. The NP-hard part
 
 - Up to how many stops does brute force finish in under 5 seconds on your laptop?
