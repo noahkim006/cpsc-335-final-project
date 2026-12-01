@@ -14,6 +14,8 @@ We chose this project because we believed that this project most closely resembl
 
 ## 3. Self-check result
 Paste a screenshot of `python check_project.py` (the summary lines).
+![Check Summary](../images/cpsc_final_project_check_summary.png)
+
 
 ## 4. Big-O table
 | Part | Function | Time complexity | One sentence: why |
