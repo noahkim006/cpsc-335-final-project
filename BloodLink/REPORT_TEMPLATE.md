@@ -9,8 +9,8 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 - Why we chose this project (2-3 sentences):
 We chose this project because we believed that this project most closely resembles a real life situation that could be solved with the application of proper data strucures. 
 ## 2. Links
-- Live app (Streamlit Community Cloud): https://
-- GitHub repository: https://github.com/noahkim006/cpsc-335-final-project
+- Live app (Streamlit Community Cloud): ![Project Demo](https://cpsc-335-final-project-cx99h7wg3f3x4heg566jii.streamlit.app/)
+- GitHub repository: ![GitHub Repo](https://github.com/noahkim006/cpsc-335-final-project)
 
 ## 3. Self-check result
 Paste a screenshot of `python check_project.py` (the summary lines).
